@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Yaprak -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M74,34 C50,32 34,44 34,62 C34,68 36,72 38,74 C42,60 52,50 64,44 C54,52 46,62 42,76 C46,78 50,78 54,78 C70,76 78,58 74,34 Z" />
+    <!-- Damar -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#2E9E5B"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M42,76 C46,62 54,52 64,44" />
+</vector>
