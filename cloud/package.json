@@ -1,0 +1,17 @@
+{
+  "name": "yesil-kampus-api",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Yeşil Kampüs API — Cloudflare Workers + D1",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:local": "wrangler d1 execute yesil-kampus --local --file schema.sql",
+    "db:remote": "wrangler d1 execute yesil-kampus --remote --file schema.sql",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241218.0",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.0.0"
+  }
+}

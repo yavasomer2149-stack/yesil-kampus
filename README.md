@@ -115,3 +115,32 @@ Seri, bugün henüz kayıt girilmemişse dünkü gün itibarıyla korunur.
 ```
 .\gradlew.bat :app:recordPaparazziDebug
 ```
+
+## BlueStacks / emülatörde deneme
+
+Uygulamanın debug sürümü sunucuya `http://10.0.2.2:8080/` adresinden bağlanır. Emülatör ve BlueStacks bu adresle bilgisayardaki sunucuya ulaşır.
+
+1. `Baslat.bat` dosyasını çift tıklayın. Sunucuyu başlatır, hazır olmasını bekler ve BlueStacks'i açar.
+2. APK'yı BlueStacks'e sürükleyip bırakın (ilk seferde) ve **Yeşil Kampüs** uygulamasını açın.
+
+Sunucu penceresi açık kaldığı sürece uygulama çalışır.
+
+## Cloudflare sürümü (`cloud/`)
+
+`cloud/` klasöründe aynı API'nin Cloudflare Workers + D1 (SQLite) için TypeScript sürümü vardır. Sunucuyu internette 7/24 açık tutmak için kullanılır; adresine `/` ile girildiğinde uygulamanın web prototipi açılır.
+
+```
+cd cloud
+npm install
+npx wrangler login
+npx wrangler d1 create yesil-kampus      # çıkan database_id'yi wrangler.toml'a yazın
+npm run db:remote                        # tabloları ve başlangıç verisini kurar
+npx wrangler secret put JWT_SECRET       # uzun rastgele bir değer
+npx wrangler secret put ADMIN_EMAIL
+npx wrangler secret put ADMIN_PASSWORD
+npm run deploy
+```
+
+Ardından APK'yı yeni adresle derleyin: `.\gradlew.bat :app:assembleDebug -PapiBaseUrl=https://<adres>.workers.dev/`
+
+Yerelde denemek için `cloud/.dev.vars` dosyasına `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` yazıp `npm run db:local` ve `npm run dev` çalıştırın.

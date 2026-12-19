@@ -1,0 +1,17 @@
+name = "yesil-kampus"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+send_metrics = false
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "yesil-kampus"
+database_id = "BURAYA_D1_ID"
+
+[observability]
+enabled = true

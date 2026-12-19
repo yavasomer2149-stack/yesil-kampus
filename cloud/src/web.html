@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F7A47">
+<title>Yeşil Kampüs</title>
+<style>
+  :root {
+    --g900:#0F4D2C; --g700:#1F7A47; --g500:#2E9E5B; --g300:#7FCB9A; --g100:#DDF3E4; --g50:#F3FBF6;
+    --ink:#1B2A22; --soft:#5C6E63; --line:#E3ECE6; --red:#C62828;
+    --c-TRANSPORT:#2E9E5B; --c-FOOD:#E3A21A; --c-ENERGY:#2F80C9; --c-WASTE:#8D6E63;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #E8F2EC; -webkit-tap-highlight-color: transparent; }
+  .phone { max-width: 420px; height: 100%; margin: 0 auto; background: var(--g50); display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  @media (min-width: 520px) { body { padding: 20px 0; } .phone { height: calc(100% - 0px); border-radius: 28px; box-shadow: 0 12px 40px rgba(15,77,44,.18); border: 1px solid var(--line); } }
+  main { flex: 1; overflow-y: auto; padding: 18px 18px 24px; }
+  h1 { font-size: 26px; color: var(--g700); margin: 6px 0 4px; }
+  h2 { font-size: 17px; margin: 22px 0 10px; display: flex; justify-content: space-between; align-items: baseline; }
+  h2 small { font-weight: 400; color: var(--soft); font-size: 13px; }
+  p.sub { color: var(--soft); margin: 0 0 16px; line-height: 1.4; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 12px; }
+  .hero { background: linear-gradient(135deg, var(--g500), var(--g700)); color: #fff; border-radius: 22px; padding: 20px; margin-bottom: 12px; }
+  .hero .big { font-size: 34px; font-weight: 700; margin: 4px 0; }
+  .hero .muted { opacity: .85; font-size: 14px; }
+  .chip { display: inline-block; background: rgba(255,255,255,.2); border-radius: 999px; padding: 5px 12px; font-size: 13px; margin-top: 10px; font-weight: 600; }
+  label { display: block; font-size: 13px; color: var(--soft); margin: 12px 0 6px; }
+  input, select { width: 100%; padding: 14px; border-radius: 14px; border: 1px solid var(--line); font-size: 16px; background: #fff; color: var(--ink); }
+  input:focus, select:focus { outline: 2px solid var(--g300); border-color: var(--g500); }
+  button { font: inherit; cursor: pointer; }
+  .btn { width: 100%; border: 0; border-radius: 16px; padding: 15px; background: var(--g500); color: #fff; font-weight: 700; font-size: 16px; margin-top: 18px; }
+  .btn:disabled { opacity: .6; }
+  .btn.ghost { background: transparent; color: var(--g700); border: 1px solid var(--line); }
+  .btn.danger { background: #fff; color: var(--red); border: 1px solid var(--line); }
+  .link { background: none; border: 0; color: var(--g700); font-weight: 600; padding: 12px; width: 100%; }
+  .err { color: var(--red); font-size: 14px; margin-top: 10px; }
+  .ok { color: var(--g700); font-size: 14px; margin-top: 10px; }
+  .logo { font-size: 54px; text-align: center; margin-top: 30px; }
+  nav { display: flex; background: #fff; border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+  nav button { flex: 1; background: none; border: 0; padding: 6px 0; color: var(--soft); font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-radius: 14px; }
+  nav button span { font-size: 20px; padding: 2px 16px; border-radius: 999px; }
+  nav button.on { color: var(--g700); font-weight: 700; }
+  nav button.on span { background: var(--g100); }
+  .daybar { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 12px; }
+  .daybar button { background: #fff; border: 1px solid var(--line); border-radius: 12px; width: 40px; height: 40px; font-size: 18px; color: var(--g700); }
+  .daybar button:disabled { opacity: .35; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .row:first-of-type { border-top: 0; }
+  .em { width: 42px; height: 42px; border-radius: 14px; background: var(--g50); display: grid; place-items: center; font-size: 22px; flex: none; }
+  .grow { flex: 1; min-width: 0; }
+  .t { font-weight: 600; }
+  .s { font-size: 13px; color: var(--soft); }
+  .counter { display: flex; align-items: center; gap: 6px; }
+  .counter button { width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-size: 20px; color: var(--g700); }
+  .counter button.plus { background: var(--g500); color: #fff; border-color: var(--g500); }
+  .counter b { min-width: 34px; text-align: center; font-size: 17px; }
+  .cathead { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 4px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .chips { display: flex; gap: 8px; margin: 14px 0; }
+  .chips button { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 14px; font-weight: 600; color: var(--ink); }
+  .chips button.on { background: var(--g500); color: #fff; border-color: var(--g500); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mini { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+  .mini .s { margin-bottom: 4px; }
+  .mini b { font-size: 20px; color: var(--g700); }
+  .hero .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .hero .grid3 div { background: rgba(255,255,255,.16); border-radius: 12px; padding: 8px 10px; font-size: 12px; }
+  .hero .grid3 b { display: block; font-size: 17px; }
+  .badge { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 14px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .badge.on { background: var(--g100); border-color: var(--g300); }
+  .badge .e { width: 48px; height: 48px; border-radius: 50%; background: var(--g50); display: grid; place-items: center; font-size: 26px; }
+  .badge:not(.on) .e { filter: grayscale(1); opacity: .45; }
+  .badge .t { margin-top: 8px; min-height: 2.5em; display: flex; align-items: center; }
+  .badge.on .t { color: var(--g700); }
+  .badge .s { min-height: 3.6em; }
+  .badge .foot { margin-top: 8px; width: 100%; font-size: 12px; }
+  .bar { height: 8px; background: var(--g100); border-radius: 99px; overflow: hidden; margin: 4px 0; }
+  .bar i { display: block; height: 100%; background: var(--g500); border-radius: 99px; }
+  .chart { display: flex; align-items: flex-end; gap: 4px; height: 150px; margin-top: 12px; }
+  .chart div { flex: 1; background: var(--g500); border-radius: 6px 6px 2px 2px; min-height: 2px; position: relative; }
+  .chart div.zero { background: var(--g100); }
+  .axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--soft); margin-top: 6px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .opts button { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 9px 12px; font-size: 14px; }
+  .opts button.on { background: var(--g100); border-color: var(--g500); color: var(--g700); font-weight: 700; }
+  .avatar { width: 84px; height: 84px; border-radius: 50%; background: var(--g500); color: #fff; display: grid; place-items: center; font-size: 30px; font-weight: 700; margin: 10px auto 8px; }
+  .center { text-align: center; }
+  .kv { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 14px; }
+  .kv span:last-child { color: var(--g700); font-weight: 600; text-align: right; }
+  .unirow { cursor: pointer; }
+  .rank { width: 28px; height: 28px; border-radius: 50%; background: var(--g100); color: var(--g700); display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+  .back { background: none; border: 0; font-size: 22px; color: var(--ink); padding: 4px 8px 4px 0; }
+  .loading { text-align: center; color: var(--soft); padding: 40px 0; }
+  .toast { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 90%; text-align: center; }
+  .toast.show { opacity: .95; }
+  details summary { cursor: pointer; color: var(--g700); font-weight: 600; padding: 8px 0; }
+  .tag { font-size: 11px; background: var(--g100); color: var(--g700); padding: 2px 8px; border-radius: 99px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <main id="main"><div class="loading">Yükleniyor…</div></main>
+  <nav id="nav" hidden></nav>
+  <div class="toast" id="toast"></div>
+</div>
+<script>
+const API = location.origin;
+const CATS = { TRANSPORT: ["🚗", "Ulaşım"], FOOD: ["🍴", "Yeme-içme"], ENERGY: ["⚡", "Enerji & cihaz"], WASTE: ["🗑️", "Tüketim & atık"] };
+const TIPS = {
+  TRANSPORT: "Kısa mesafelerde yürümek ya da toplu taşıma kullanmak ulaşım kaynaklı emisyonunu yarıdan fazla düşürebilir.",
+  FOOD: "Haftada birkaç kırmızı etli öğünü tavuk veya baklagille değiştirmek en etkili adımlardan biri.",
+  ENERGY: "Klimayı 1–2 °C daha ılımlı ayarlamak ve duş süresini kısaltmak enerji ayak izini hızla azaltır.",
+  WASTE: "Kendi matara ve kupanı taşı; karton bardak ve pet şişe kullanımını sıfıra indirebilirsin.",
+};
+const yesNo = [["yes", "Evet"], ["no", "Hayır"]];
+const HABITS = [
+  ["transport", "🚌", "Kampüse / işe genellikle nasıl gidiyorsun?", [["walk", "Yürüyerek / bisikletle"], ["bus", "Otobüs / servis"], ["car", "Otomobil"], ["motorcycle", "Motosiklet"], ["mixed", "Karışık"]]],
+  ["smoking", "🚬", "Sigara kullanıyor musun?", yesNo],
+  ["coffee", "☕", "Günde kaç fincan kahve içiyorsun?", [["none", "Hiç"], ["1-2", "1–2 fincan"], ["3+", "3 ve üzeri"]]],
+  ["tea", "🍵", "Çay içer misin?", yesNo],
+  ["diet", "🍴", "Beslenme tarzın nasıl?", [["meat", "Bol etli"], ["mixed", "Karışık"], ["vegetarian", "Vejetaryen / vegan"]]],
+  ["plastic", "🧴", "Pet şişe su satın alır mısın?", [["yes", "Evet, sık sık"], ["no", "Hayır, matara kullanırım"]]],
+  ["ac", "❄️", "Klima ya da elektrikli ısıtıcı kullanır mısın?", yesNo],
+];
+
+const S = { token: localStorage.getItem("yk_token"), user: null, tab: "today", date: null, activities: null, universities: null, sub: null };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const kg = (v) => {
+  const a = Math.abs(v);
+  if (a >= 1000) return (v / 1000).toLocaleString("tr-TR", { maximumFractionDigits: 2 }) + " t";
+  return v.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " kg";
+};
+const qty = (v) => v.toLocaleString("tr-TR", { maximumFractionDigits: 1 });
+const MONTHS = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+const shortDay = (d) => { const [y, m, dd] = d.split("-"); return `${+dd} ${MONTHS[+m - 1]}`; };
+const todayStr = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date());
+const addDays = (d, n) => { const x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600); }
+
+async function api(method, path, body) {
+  let r;
+  try {
+    r = await fetch(API + path, {
+      method,
+      headers: { "Content-Type": "application/json", ...(S.token ? { Authorization: "Bearer " + S.token } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch { throw new Error("Sunucuya ulaşılamadı. İnternet bağlantını kontrol et."); }
+  if (r.status === 204) return null;
+  const j = await r.json().catch(() => null);
+  if (r.status === 401 && S.token && !path.startsWith("/auth")) { logout(); throw new Error("Oturum süresi doldu, tekrar giriş yap."); }
+  if (!r.ok) throw new Error(j?.error || "Bir hata oluştu");
+  return j;
+}
+
+function logout() { S.token = null; S.user = null; localStorage.removeItem("yk_token"); render(); }
+function setMain(html) { $("main").innerHTML = html; $("main").scrollTop = 0; }
+
+// ------------------------------------------------------------ giriş / kayıt
+function loginView(mode = "login", err = "") {
+  $("nav").hidden = true;
+  const reg = mode === "register";
+  setMain(`
+    <div class="logo">🌿</div>
+    <h1 class="center">${reg ? "Hesap oluştur" : "Yeşil Kampüs"}</h1>
+    <p class="sub center">${reg ? "Üniversiteni seç, karbon ayak izini takip etmeye başla." : "Günlük alışkanlıklarının karbon ayak izini ölç."}</p>
+    <form id="f" class="card">
+      ${reg ? `<label>Ad soyad</label><input name="fullName" autocomplete="name" required>` : ""}
+      <label>E-posta</label><input name="email" type="email" autocomplete="email" required>
+      <label>Şifre</label><input name="password" type="password" autocomplete="${reg ? "new-password" : "current-password"}" minlength="${reg ? 6 : 1}" required>
+      ${reg ? `<label>Üniversite</label><select name="universityId" required><option value="">Yükleniyor…</option></select>
+               <label>Fakülte / birim (isteğe bağlı)</label><input name="faculty">` : ""}
+      <div class="err" id="err">${esc(err)}</div>
+      <button class="btn" id="go">${reg ? "Kayıt ol" : "Giriş yap"}</button>
+    </form>
+    <button class="link" id="sw">${reg ? "Zaten hesabın var mı? Giriş yap" : "Hesabın yok mu? Kayıt ol"}</button>`);
+  $("sw").onclick = () => loginView(reg ? "login" : "register");
+  if (reg) loadUniversities().then((list) => {
+    const sel = document.querySelector("select[name=universityId]");
+    sel.innerHTML = `<option value="">Üniversite seç…</option>` + list.map((u) => `<option value="${u.id}">${esc(u.name)} · ${esc(u.city)}</option>`).join("");
+  }).catch((e) => ($("err").textContent = e.message));
+  $("f").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const fd = Object.fromEntries(new FormData(ev.target));
+    $("go").disabled = true; $("err").textContent = "";
+    try {
+      const res = reg
+        ? await api("POST", "/auth/register", { ...fd, universityId: Number(fd.universityId), faculty: fd.faculty || null })
+        : await api("POST", "/auth/login", fd);
+      S.token = res.token; S.user = res.user; localStorage.setItem("yk_token", res.token);
+      S.tab = res.user.role === "ADMIN" ? "admin" : "today";
+      render();
+    } catch (e) { $("err").textContent = e.message; $("go").disabled = false; }
+  };
+}
+
+async function loadUniversities() { return (S.universities ??= await api("GET", "/universities")); }
+async function loadActivities() { return (S.activities ??= await api("GET", "/activities")); }
+
+// ------------------------------------------------------------ alışkanlıklar
+function habitsView(onboarding) {
+  $("nav").hidden = onboarding;
+  const ans = { ...(S.user.habits || {}) };
+  const draw = () => {
+    const complete = HABITS.every(([k]) => ans[k]);
+    setMain(`
+      ${onboarding ? "" : `<button class="back" id="bk">←</button>`}
+      <h1>${onboarding ? "Seni biraz tanıyalım 🌱" : "Alışkanlıkların"}</h1>
+      <p class="sub">Cevaplarına göre günlük sayaçlarını kişiselleştireceğiz. İstediğin zaman profilinden değiştirebilirsin.</p>
+      ${HABITS.map(([k, e, q, opts]) => `
+        <div class="card"><div class="t">${e} ${esc(q)}</div>
+          <div class="opts">${opts.map(([v, l]) => `<button data-k="${k}" data-v="${v}" class="${ans[k] === v ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
+        </div>`).join("")}
+      <div class="err" id="err"></div>
+      <button class="btn" id="save" ${complete ? "" : "disabled"}>${onboarding ? "Başlayalım" : "Kaydet"}</button>`);
+    document.querySelectorAll(".opts button").forEach((b) => (b.onclick = () => { ans[b.dataset.k] = b.dataset.v; const st = $("main").scrollTop; draw(); $("main").scrollTop = st; }));
+    if (!onboarding) $("bk").onclick = () => { S.sub = null; render(); };
+    $("save").onclick = async () => {
+      $("save").disabled = true;
+      try { S.user = await api("PUT", "/me/habits", { habits: ans }); S.sub = null; S.tab = onboarding ? "today" : S.tab; render(); toast("Alışkanlıkların kaydedildi"); }
+      catch (e) { $("err").textContent = e.message; $("save").disabled = false; }
+    };
+  };
+  draw();
+}
+
+// ------------------------------------------------------------ bugün
+const pending = {};
+async function todayView() {
+  const t = todayStr();
+  S.date ??= t;
+  const date = S.date;
+  setMain(`<div class="loading">Yükleniyor…</div>`);
+  const [acts, day, ach] = await Promise.all([loadActivities(), api("GET", "/entries?date=" + date), api("GET", "/me/achievements").catch(() => null)]);
+  if (S.date !== date || S.tab !== "today") return;
+  const q = Object.fromEntries(day.entries.map((e) => [e.activityCode, e.quantity]));
+  const habits = S.user.habits || {};
+  const rel = (a) => !a.habitKey || a.habitValues.includes(habits[a.habitKey]);
+  const label = date === t ? "Bugün" : date === addDays(t, -1) ? "Dün" : shortDay(date);
+  const total = () => acts.reduce((s, a) => s + (q[a.code] || 0) * a.factorKg, 0);
+  const row = (a) => `
+    <div class="row" data-code="${a.code}">
+      <div class="em">${a.emoji}</div>
+      <div class="grow"><div class="t">${esc(a.name)}</div><div class="s">${a.factorKg.toLocaleString("tr-TR", { maximumFractionDigits: 3 })} kg CO₂e / ${esc(a.unit)}</div></div>
+      <div class="counter"><button class="minus" aria-label="Azalt">−</button><b>${qty(q[a.code] || 0)}</b><button class="plus" aria-label="Artır">+</button></div>
+    </div>`;
+  setMain(`
+    <h1>Merhaba ${esc(S.user.fullName.split(" ")[0])} 👋</h1>
+    <div class="daybar">
+      <button id="prev" ${date <= addDays(t, -30) ? "disabled" : ""}>‹</button>
+      <div class="t">${label}</div>
+      <button id="next" ${date >= t ? "disabled" : ""}>›</button>
+    </div>
+    <div class="hero">
+      <div class="muted">${label} toplam karbon ayak izin</div>
+      <div class="big" id="tot">${kg(total())}</div>
+      <div class="muted">CO₂e · her sayaç anında kaydedilir</div>
+      ${ach && ach.currentStreak > 0 ? `<div class="chip">🔥 ${ach.currentStreak} günlük seri</div>` : ""}
+    </div>
+    ${Object.entries(CATS).map(([c, [e, name]]) => {
+      const mine = acts.filter((a) => a.category === c && (rel(a) || q[a.code]));
+      const other = acts.filter((a) => a.category === c && !(rel(a) || q[a.code]));
+      if (!mine.length && !other.length) return "";
+      return `<div class="card"><div class="cathead"><span class="dot" style="background:var(--c-${c})"></span>${e} ${name}</div>
+        ${mine.map(row).join("")}
+        ${other.length ? `<details><summary>Diğer ${other.length} aktivite</summary>${other.map(row).join("")}</details>` : ""}
+      </div>`;
+    }).join("")}`);
+  $("prev").onclick = () => { S.date = addDays(date, -1); todayView(); };
+  $("next").onclick = () => { S.date = addDays(date, 1); todayView(); };
+  document.querySelectorAll(".row[data-code]").forEach((r) => {
+    const a = acts.find((x) => x.code === r.dataset.code);
+    const change = (d) => {
+      const v = Math.max(0, Math.round(((q[a.code] || 0) + d) * 10) / 10);
+      q[a.code] = v;
+      r.querySelector("b").textContent = qty(v);
+      $("tot").textContent = kg(total());
+      clearTimeout(pending[a.code]);
+      pending[a.code] = setTimeout(async () => {
+        try { await api("PUT", "/entries", { date, activityCode: a.code, quantity: v }); }
+        catch (e) { toast(e.message); }
+      }, 350);
+    };
+    r.querySelector(".plus").onclick = () => change(a.step);
+    r.querySelector(".minus").onclick = () => change(-a.step);
+  });
+}
+
+// ------------------------------------------------------------ istatistik
+async function statsView(days = 7) {
+  setMain(`<div class="loading">Yükleniyor…</div>`);
+  const [st, ach] = await Promise.all([api("GET", "/me/stats?days=" + days), api("GET", "/me/achievements")]);
+  if (S.tab !== "stats") return;
+  const earned = ach.badges.filter((b) => b.earned).length;
+  setMain(`
+    <h1>İstatistiklerim</h1>
+    <div class="hero">
+      <div class="big">🔥 ${ach.currentStreak} günlük seri</div>
+      <div class="muted">${ach.loggedToday ? "Bugünü girdin, yarın devam! 🌿" : ach.currentStreak > 0 ? "Bugünü gir, serini koru!" : "Bugün ilk kaydını gir, seri başlasın."}</div>
+      <div class="grid3"><div>En uzun seri<b>${ach.longestStreak} gün</b></div><div>Kayıtlı gün<b>${ach.loggedDays}</b></div><div>Rozet<b>${earned}/${ach.badges.length}</b></div></div>
+    </div>
+    <h2>Rozetlerin <small>${earned} kazanıldı</small></h2>
+    <div class="grid2">${ach.badges.map((b) => `
+      <div class="badge ${b.earned ? "on" : ""}">
+        <div class="e">${b.emoji}</div><div class="t">${esc(b.title)}</div><div class="s">${esc(b.description)}</div>
+        <div class="foot">${b.earned ? `<b style="color:var(--g700)">✓ ${shortDay(b.earnedOn)} tarihinde kazanıldı</b>` : `<div class="bar"><i style="width:${Math.round(b.progress * 100)}%"></i></div><span class="s">${esc(b.progressText)}</span>`}</div>
+      </div>`).join("")}</div>
+    <div class="chips">${[[7, "7 gün"], [30, "30 gün"], [365, "1 yıl"]].map(([d, l]) => `<button data-d="${d}" class="${d === days ? "on" : ""}">${l}</button>`).join("")}</div>
+    <div class="grid2"><div class="mini"><div class="s">Dönem toplamı</div><b>${kg(st.periodKg)}</b></div><div class="mini"><div class="s">Günlük ortalama</div><b>${kg(st.dailyAvgKg)}</b></div></div>
+    ${st.universityDailyAvgKg != null ? `<div class="card" style="margin-top:12px"><div class="t">🎓 Üniversitenle karşılaştır</div>
+      <div class="s" style="margin-top:6px">Senin günlük ortalaman ${kg(st.dailyAvgKg)}, üniversite ortalaması ${kg(st.universityDailyAvgKg)}. ${st.dailyAvgKg <= st.universityDailyAvgKg ? "Harika gidiyorsun! 🌿" : "Biraz daha azaltabilirsin 💪"}</div></div>` : ""}
+    ${chartCard("Günlük dağılım", st.daily)}
+    ${categoryCard(st.byCategory)}
+    ${st.byCategory[0] && st.byCategory[0].kg > 0 ? `<div class="card"><div class="t">💡 Sana özel öneri</div><div class="s" style="margin-top:6px">${TIPS[st.byCategory[0].category] || ""}</div></div>` : ""}`);
+  document.querySelectorAll(".chips button").forEach((b) => (b.onclick = () => statsView(Number(b.dataset.d))));
+}
+
+function chartCard(title, daily) {
+  let pts = daily;
+  if (daily.length > 60) { // yıllık görünümde haftalık topla
+    pts = [];
+    for (let i = 0; i < daily.length; i += 7) pts.push({ date: daily[i].date, kg: daily.slice(i, i + 7).reduce((s, d) => s + d.kg, 0) });
+  }
+  const max = Math.max(...pts.map((d) => d.kg), 0.001);
+  return `<div class="card" style="margin-top:12px"><div class="t">${title}</div>
+    <div class="chart">${pts.map((d) => `<div class="${d.kg <= 0 ? "zero" : ""}" style="height:${Math.max(2, (Math.max(d.kg, 0) / max) * 100)}%" title="${shortDay(d.date)}: ${kg(d.kg)}"></div>`).join("")}</div>
+    <div class="axis"><span>${shortDay(daily[0].date)}</span><span>${shortDay(daily[daily.length - 1].date)}</span></div></div>`;
+}
+function categoryCard(cats) {
+  const total = cats.reduce((s, c) => s + Math.max(c.kg, 0), 0);
+  if (!cats.length) return `<div class="card"><div class="t">Kategorilere göre</div><div class="s" style="margin-top:6px">Bu dönemde henüz veri yok.</div></div>`;
+  return `<div class="card"><div class="t">Kategorilere göre</div>${cats.map((c) => {
+    const pct = total > 0 ? Math.round((Math.max(c.kg, 0) / total) * 100) : 0;
+    return `<div style="margin-top:10px"><div class="kv" style="padding:0"><span>${CATS[c.category]?.[0] || ""} ${CATS[c.category]?.[1] || c.category}</span><span>${kg(c.kg)} · %${pct}</span></div>
+      <div class="bar"><i style="width:${pct}%;background:var(--c-${c.category})"></i></div></div>`;
+  }).join("")}</div>`;
+}
+
+// ------------------------------------------------------------ profil
+function profileView() {
+  const u = S.user;
+  const initials = u.fullName.split(" ").filter(Boolean).slice(0, 2).map((p) => p[0].toLocaleUpperCase("tr")).join("");
+  const habits = u.habits || {};
+  setMain(`
+    <div class="avatar">${esc(initials)}</div>
+    <div class="center t" style="font-size:20px">${esc(u.fullName)}</div>
+    <div class="center s">${esc(u.email)}</div>
+    ${u.role !== "USER" ? `<div class="center" style="margin-top:6px"><span class="tag">${u.role === "ADMIN" ? "Ana yönetici" : "Üniversite yöneticisi"}</span></div>` : ""}
+    <div class="card" style="margin-top:16px">
+      <div class="s">Üniversite</div><div class="t">🎓 ${esc(u.universityName || "—")}</div>
+      ${u.faculty ? `<div class="s" style="margin-top:10px">Fakülte / birim</div><div class="t">🏛️ ${esc(u.faculty)}</div>` : ""}
+    </div>
+    ${u.role !== "ADMIN" ? `<div class="card"><div class="t" style="margin-bottom:6px">Alışkanlıkların</div>
+      ${HABITS.map(([k, e, q, opts]) => `<div class="kv"><span>${e} ${esc(q)}</span><span>${esc(opts.find(([v]) => v === habits[k])?.[1] || "—")}</span></div>`).join("")}
+      <button class="btn" id="eh">Alışkanlıklarımı güncelle</button></div>` : ""}
+    <div class="card"><div class="t">🔔 Günlük hatırlatıcı</div><div class="s" style="margin-top:6px">Hatırlatıcı Android uygulamasında, Profil ekranından açılır.</div></div>
+    <div class="card"><div class="t">ℹ️ Hesaplama hakkında</div><div class="s" style="margin-top:6px">Her aktivite, uluslararası kaynaklardan derlenen yaklaşık bir emisyon katsayısıyla (kg CO₂e) çarpılır. Sonuçlar farkındalık amaçlıdır; kesin ölçüm yerine geçmez.</div></div>
+    <button class="btn danger" id="lo">Çıkış yap</button>`);
+  if ($("eh")) $("eh").onclick = () => { S.sub = "habits"; render(); };
+  $("lo").onclick = logout;
+}
+
+// ------------------------------------------------------------ yönetim
+async function adminView(days = 30) {
+  if (S.user.role === "UNI_ADMIN") return uniDetailView(S.user.universityId, days, false);
+  setMain(`<div class="loading">Yükleniyor…</div>`);
+  const o = await api("GET", "/admin/overview?days=" + days);
+  if (S.tab !== "admin" || S.sub) return;
+  const banu = o.universities.find((u) => u.name.startsWith("Bandırma"));
+  setMain(`
+    <h1>Yönetim paneli</h1>
+    <p class="sub">Tüm üniversitelerin karbon ayak izi</p>
+    <div class="chips">${[[7, "7 gün"], [30, "30 gün"], [365, "1 yıl"]].map(([d, l]) => `<button data-d="${d}" class="${d === days ? "on" : ""}">${l}</button>`).join("")}</div>
+    <div class="hero"><div class="muted">Son ${days} gün · tüm üniversiteler</div><div class="big">${kg(o.totalKg)} CO₂e</div>
+      <div class="muted">${o.activeUsers} aktif / ${o.totalUsers} kayıtlı kullanıcı</div></div>
+    ${banu ? `<div class="card unirow" data-id="${banu.id}"><div class="s">🎯 Odak üniversite</div><div class="t">${esc(banu.name)}</div>
+      <div class="grid2" style="margin-top:10px"><div><div class="s">Toplam</div><b style="color:var(--g700)">${kg(banu.totalKg)}</b></div><div><div class="s">Kişi başı</div><b style="color:var(--g700)">${kg(banu.perUserKg)}</b></div></div></div>` : ""}
+    <div class="card unirow" id="mg"><div class="t">👥 Üniversite yöneticileri</div><div class="s">Bir kullanıcıyı üniversitesinin yöneticisi yap</div></div>
+    ${categoryCard(o.byCategory)}
+    <h2>Üniversiteler <small>${o.universities.length}</small></h2>
+    <div class="card">${o.universities.map((u, i) => `
+      <div class="row unirow" data-id="${u.id}"><div class="rank">${i + 1}</div>
+        <div class="grow"><div class="t">${esc(u.name)}</div><div class="s">${esc(u.city)} · ${u.activeUsers}/${u.userCount} aktif</div></div>
+        <div class="t" style="color:var(--g700)">${kg(u.totalKg)}</div></div>`).join("")}</div>`);
+  document.querySelectorAll(".chips button").forEach((b) => (b.onclick = () => adminView(Number(b.dataset.d))));
+  document.querySelectorAll(".unirow[data-id]").forEach((r) => (r.onclick = () => { S.sub = "uni:" + r.dataset.id; render(); }));
+  $("mg").onclick = () => { S.sub = "managers"; render(); };
+}
+
+async function uniDetailView(id, days = 30, canBack = true) {
+  setMain(`<div class="loading">Yükleniyor…</div>`);
+  const d = await api("GET", `/admin/universities/${id}?days=${days}`);
+  const u = d.university;
+  setMain(`
+    ${canBack ? `<button class="back" id="bk">←</button>` : ""}
+    <h1>${esc(u.name)}</h1>
+    <div class="chips">${[[7, "7 gün"], [30, "30 gün"], [365, "1 yıl"]].map(([x, l]) => `<button data-d="${x}" class="${x === days ? "on" : ""}">${l}</button>`).join("")}</div>
+    <div class="hero"><div class="muted">${esc(u.city)} · son ${days} gün</div><div class="big">${kg(u.totalKg)} CO₂e</div>
+      <div class="muted">Aktif kullanıcı başına ${kg(u.perUserKg)}</div></div>
+    <div class="grid2"><div class="mini"><div class="s">Kayıtlı kullanıcı</div><b>${u.userCount}</b></div><div class="mini"><div class="s">Aktif kullanıcı</div><b>${u.activeUsers}</b></div></div>
+    ${chartCard("Günlük toplam", d.daily)}
+    ${categoryCard(d.byCategory)}
+    ${d.topActivities.length ? `<div class="card"><div class="t">En çok emisyon</div>${d.topActivities.map((a) => `
+      <div class="row"><div class="em">${a.emoji}</div><div class="grow"><div class="t">${esc(a.name)}</div><div class="s">${qty(a.quantity)} ${esc(a.unit)}</div></div><div class="t">${kg(a.kg)}</div></div>`).join("")}</div>` : ""}
+    ${d.byFaculty.length ? `<div class="card"><div class="t">Fakülteler</div>${d.byFaculty.map((f) => `
+      <div class="kv"><span>${esc(f.faculty)} · ${f.userCount} kişi</span><span>${kg(f.kg)}</span></div>`).join("")}</div>` : ""}`);
+  if (canBack) $("bk").onclick = () => { S.sub = null; render(); };
+  document.querySelectorAll(".chips button").forEach((b) => (b.onclick = () => uniDetailView(id, Number(b.dataset.d), canBack)));
+}
+
+async function managersView(info = "") {
+  setMain(`<div class="loading">Yükleniyor…</div>`);
+  const [list, unis] = await Promise.all([api("GET", "/admin/uni-admins"), loadUniversities()]);
+  setMain(`
+    <button class="back" id="bk">←</button>
+    <h1>Üniversite yöneticileri</h1>
+    <p class="sub">Üniversite yöneticisi yalnızca kendi üniversitesinin panelini görür. Atanacak kişinin önce uygulamaya kayıt olmuş olması gerekir.</p>
+    <form class="card" id="f"><div class="t">Yönetici ata</div>
+      <label>Kullanıcının e-postası</label><input name="email" type="email" required>
+      <label>Üniversite</label><select name="universityId" required><option value="">Üniversite seç…</option>${unis.map((u) => `<option value="${u.id}">${esc(u.name)}</option>`).join("")}</select>
+      <div class="${info ? "ok" : "err"}" id="msg">${info ? "✓ " + esc(info) : ""}</div>
+      <button class="btn" id="go">Yönetici yap</button></form>
+    <h2>Mevcut yöneticiler <small>${list.length} kişi</small></h2>
+    ${list.length ? `<div class="card">${list.map((a) => `<div class="row"><div class="em">👤</div><div class="grow"><div class="t">${esc(a.fullName)}</div>
+      <div class="s">${esc(a.email)}</div><div class="s" style="color:var(--g700)">${esc(a.universityName)}</div></div>
+      <button class="link" style="width:auto;color:var(--red)" data-rm="${a.userId}" data-n="${esc(a.fullName)}">Kaldır</button></div>`).join("")}</div>`
+      : `<div class="card s">Henüz üniversite yöneticisi yok.</div>`}`);
+  $("bk").onclick = () => { S.sub = null; render(); };
+  $("f").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const fd = Object.fromEntries(new FormData(ev.target));
+    $("go").disabled = true;
+    try { const a = await api("POST", "/admin/uni-admins", { email: fd.email, universityId: Number(fd.universityId) }); managersView(`${a.fullName}, ${a.universityName} yöneticisi yapıldı`); }
+    catch (e) { $("msg").className = "err"; $("msg").textContent = e.message; $("go").disabled = false; }
+  };
+  document.querySelectorAll("[data-rm]").forEach((b) => (b.onclick = async () => {
+    if (!confirm(`${b.dataset.n} kişisinin yöneticilik yetkisi kaldırılsın mı?`)) return;
+    try { await api("DELETE", "/admin/uni-admins/" + b.dataset.rm); managersView("Yetki kaldırıldı"); } catch (e) { toast(e.message); }
+  }));
+}
+
+// ------------------------------------------------------------ çerçeve
+function tabs() {
+  const u = S.user;
+  const t = [];
+  if (u.role === "ADMIN") t.push(["admin", "⚙️", "Yönetim"]);
+  t.push(["today", "🏠", "Bugün"], ["stats", "📊", "İstatistik"]);
+  if (u.role === "UNI_ADMIN" && u.universityId) t.push(["admin", "⚙️", "Yönetim"]);
+  t.push(["profile", "👤", "Profil"]);
+  return t;
+}
+
+async function render() {
+  try {
+    if (!S.token) return loginView();
+    if (!S.user) S.user = await api("GET", "/me");
+    if (!S.user) return;
+    if (S.user.role !== "ADMIN" && !S.user.onboarded) return habitsView(true);
+    const nav = $("nav");
+    nav.hidden = false;
+    nav.innerHTML = tabs().map(([k, e, l]) => `<button data-t="${k}" class="${S.tab === k ? "on" : ""}"><span>${e}</span>${l}</button>`).join("");
+    nav.querySelectorAll("button").forEach((b) => (b.onclick = () => { S.tab = b.dataset.t; S.sub = null; if (S.tab === "today") S.date = null; render(); }));
+    if (S.sub === "habits") return habitsView(false);
+    if (S.sub === "managers") return await managersView();
+    if (S.sub?.startsWith("uni:")) return await uniDetailView(Number(S.sub.slice(4)));
+    if (S.tab === "today") return await todayView();
+    if (S.tab === "stats") return await statsView();
+    if (S.tab === "admin") return await adminView();
+    return profileView();
+  } catch (e) {
+    if (!S.token) return;
+    setMain(`<div class="card" style="margin-top:40px"><div class="t">😕 ${esc(e.message)}</div><button class="btn" id="rt">Tekrar dene</button></div>`);
+    $("rt").onclick = render;
+  }
+}
+render();
+</script>
+</body>
+</html>
